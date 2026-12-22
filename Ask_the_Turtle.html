@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask the turtle</title>
+<meta name="claude:search" content="A book club card game for discussing The End of Romance by Lily Meyer. Players pass one screen around, draw theme cards, debate hot takes, act out scenes and collect themes. Peach, pink, rust and teal cards with hand-drawn stars and a sea turtle. Also: discussion questions, conversation cards, party game.">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=League+Spartan:wght@600;700&family=Montserrat:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fce1c6,#2c100f);--ink:light-dark(#4a1210,#fce1c6);--pink:light-dark(#c81f56,#ff7da2);--line:light-dark(#953f35,#d98a72);--soft:light-dark(#f8cfab,#43201c);--tl:light-dark(#5b1512,#fce1c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+h2{font:700 30px/1.1 'League Spartan',Arial,sans-serif;margin:0 0 14px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.band>*{max-width:1120px;margin-inline:auto}
+button,input,select{font:600 16px/1.2 Montserrat,Arial,sans-serif;min-height:44px;border-radius:22px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:8px 18px}
+button{cursor:pointer}button.go{background:#c81f56;border-color:#c81f56;color:#fff}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.card{container-type:inline-size;position:relative;width:100%;aspect-ratio:5/7;border-radius:4.5%/3.2%;background:#fff6ea;color:#4a1210;overflow:hidden;display:flex;flex-direction:column;font-family:Montserrat,Arial,sans-serif;text-align:left}
+.card p{margin:0}.card .hd{background:var(--c);color:var(--t);display:flex;justify-content:space-between;align-items:center;gap:3cqw;padding:4.5cqw 6cqw;min-height:21cqw}
+.card .hd b{font:700 8cqw/1 'League Spartan',Arial,sans-serif}.card .ic{width:13cqw;height:13cqw;flex:none}.card .hd .tt{width:21cqw}
+.card .kd{font:400 7cqw/1 'Patrick Hand',cursive;padding:5cqw 6cqw 0;color:#b01c4c}
+.card .q{font:600 7.5cqw/1.17 'League Spartan',Arial,sans-serif;padding:3cqw 6cqw;flex:1}
+.card .how{font-size:4.1cqw;line-height:1.35;margin:0 6cqw!important;padding:3cqw 0 5cqw;border-top:1px solid #d9a58d}
+.bk{background:var(--c);color:var(--t);align-items:center;justify-content:center;gap:5cqw}
+.bk i{position:absolute;inset:7% 9%;border:.9cqw solid;border-radius:50%;opacity:.75}
+.bk .ic{width:34cqw;height:34cqw}.bk .tt{width:54cqw}.bk b{max-width:70cqw;font:700 11cqw/1 'League Spartan',Arial,sans-serif;text-align:center}.star{position:absolute}
+
+</style></head><body>
+<style>
+.hero{position:relative;max-width:1000px;padding:clamp(34px,6vw,64px) 12% clamp(20px,3vw,34px);text-align:center;border:4px solid var(--line);border-radius:50%}
+.hero h1{font:400 clamp(34px,7vw,64px)/1.35 'Homemade Apple',cursive;color:var(--pink);margin:0}
+.hero p{font:400 clamp(17px,2.6vw,22px)/1.3 'Patrick Hand',cursive;margin:0 auto;max-width:26em}.hero .tt{width:clamp(120px,22vw,210px);display:block;margin:6px auto 0}
+#setup form{max-width:760px;margin-top:26px}#names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
+#names div{display:flex;gap:6px}#names input{flex:1;width:100%}#names button{padding:0;width:44px;flex:none}
+</style>
+<section class="band" id="setup">
+ <div class="hero"><span id="st"></span><p>Birthday Bookclub 2026</p><h1>Ask the turtle</h1><p>A card game for arguing, kindly, about The End of Romance by Lily Meyer</p><span id="tur"></span></div>
+ <form id="form"><h2>Who’s playing?</h2><div id="names"></div>
+ <div class="row"><button type="button" id="add">Add a player</button><label class="row">Length <select id="goal"><option value="3">Short, 3 themes</option><option value="5" selected>Full, 5 themes</option></select></label><button class="go">Deal the cards</button></div>
+ <p id="msg" role="status"></p></form>
+</section>
+<style>
+#play{padding-top:20px}#ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:20px}
+#ppl div{padding:10px 14px;border-radius:14px;background:var(--soft)}#ppl .on{outline:3px solid var(--pink)}#ppl b{display:block;overflow-wrap:anywhere}
+.pips{display:flex;gap:5px;margin:6px 0}.pips i{width:18px;height:18px;border-radius:50%;border:2px dashed var(--line)}.pips i.y{border:2px solid var(--bg);background:var(--p);outline:1px solid var(--line)}
+#ppl button{font-size:14px;padding:4px 10px;width:100%;text-align:left;border-width:1px;border-radius:10px}
+#piles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,22px)}
+#piles button{padding:0;border:0;border-radius:12px;text-align:center;font-size:14px;transition:transform .15s}#piles button:not(:disabled):hover{transform:translateY(-6px)}
+#piles .card{box-shadow:4px 4px 0 #f3b994,8px 8px 0 #953f35;margin-bottom:16px}#piles small{display:block;font:400 14px/1.3 Montserrat,Arial,sans-serif}
+#draw{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center}
+#big .card{box-shadow:5px 5px 0 var(--line);animation:in .35s ease-out}@keyframes in{from{transform:rotate(-5deg) translateY(24px);opacity:.2}}
+#act>*{margin:0 0 18px}#clock{font:700 44px/1 'League Spartan',Arial,sans-serif;min-width:2.6em;font-variant-numeric:tabular-nums}#note{padding:12px 16px;border-radius:14px;background:var(--soft)}
+#foot{margin-top:28px}
+@media(max-width:640px){#piles{grid-template-columns:repeat(6,minmax(0,1fr))}#piles button{grid-column:span 2}#piles button:nth-child(4){grid-column:2/span 2}#draw{grid-template-columns:minmax(0,1fr)}#big{max-width:330px;width:100%;margin:auto}}
+</style>
+<section class="band" id="play" hidden>
+ <div id="ppl"></div><h2 id="say" aria-live="polite"></h2>
+ <div id="piles"></div>
+ <div id="draw"><div id="big"></div><div id="act">
+  <p id="note"></p>
+  <div class="row"><span id="clock" role="timer">1:00</span><button id="tgo">Start timer</button><button id="t60">1 min</button><button id="t120">2 min</button></div>
+  <div class="row" id="xtra"><button id="agree">We all agreed: open an email</button></div>
+  <div><p style="margin:0 0 8px;font-weight:600">Who keeps the card?</p><div class="row" id="who"></div></div>
+  <div class="row"><button id="pass">Pass this card</button></div></div></div>
+ <div id="fin"></div>
+ <div class="row" id="foot"><button id="undo">Undo</button><button id="new">New game</button></div>
+</section>
+<style>
+#rules{background:#953f35;color:#fff3e4}#rules ol{padding-left:1.3em;margin:0 0 18px;max-width:66ch}#rules li{margin-bottom:8px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:0 auto 20px;padding:0}.kinds dt{font:400 24px/1.1 'Patrick Hand',cursive;color:#ffd9b8}.kinds dd{margin:4px 0 0;font-size:15px}
+#rules p{max-width:66ch;margin-inline:0}#rules .in{max-width:1120px}
+summary{cursor:pointer;font:700 26px/1.2 'League Spartan',Arial,sans-serif;min-height:44px}#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:14px}
+</style>
+<section class="band" id="rules"><div class="in"><h2>How to play</h2>
+ <ol><li>Three to eight people, one screen passed around. Everyone gets one companion, to play once.</li>
+ <li>On your turn, pick a theme you still need and read its card aloud.</li>
+ <li>Do what the card says. The card goes to whoever earned it.</li>
+ <li>If a hot take gets no argument because everyone agrees, open an email from Jonah.</li>
+ <li>The first person holding a card from every theme is rooted, and wins. Then everyone answers the closing question.</li></ol>
+ <dl class="kinds" id="kinds"></dl>
+ <p>The cards give away the ending and touch on grief, depression and abuse. Anyone can pass any card. Hot takes are there to be argued with; they aren’t the answer. Jonah’s emails, the scenes and the companions’ powers are made up for this game.</p></div></section>
+<section class="band"><details id="det"><summary>See all the cards (spoilers)</summary><div class="row" id="flt" style="margin-top:12px"></div><div id="all"></div></details></section>
+<script>
+// Shared by the online game and the printable deck.
+const SUITS={
+ grief:{n:'Grief',d:'What went unsaid',c:'#953f35',t:'#fff'},
+ power:{n:'Power',d:'Who holds it, who gave it',c:'#d3265e',t:'#fff'},
+ rules:{n:'Rules of love',d:'Private, public, exclusive',c:'#8a2f5b',t:'#fff'},
+ roots:{n:'Roots',d:'Family, friends, self',c:'#3c7066',t:'#fff'},
+ story:{n:'The telling',d:'Whose side we hear',c:'#e8a183',t:'#4a1210'}
+};
+const KINDS={
+ talk:{n:'Talk',how:'Answer, and point to a moment in the book. Then keep the card.'},
+ take:{n:'Hot take',how:'All vote at once, thumbs up or down. Smaller side speaks first, then vote again. Whoever changed a mind keeps the card; if nobody did, the reader does.'},
+ both:{n:'Both sides',how:'Pick a rival. Take a side each, one minute each. The table gives the card to the stronger case.'},
+ scene:{n:'Scene',how:'Pick a partner and act it out for a minute or two. Then keep the card.'},
+ home:{n:'Close to home',how:'Share as much or as little as you like. Keep the card even if you pass.'}
+};
+const RAW={
+grief:[
+['talk','Sylvie loses Ilya and Estie, and her parents don’t help her through it. Which of her later choices looks most like grief in disguise?'],
+['talk','Captain Lightning, Otto DeFay and the turtle hold feelings that are too big for Sylvie. When do they help her cope, and when do they help her hide?'],
+['talk','Sylvie’s parents keep hard feelings out of sight. Where does that silence turn up again in her own relationships?'],
+['take','Sylvie’s deepest wound is losing her grandparents, not her marriage.'],
+['take','Paul and Carol failed Sylvie more than any man in this book did.'],
+['both','By the last page, has Sylvie healed? One side: she took her power back in that hotel room. Other side: the grief is still waiting.'],
+['scene','The week after the funeral. One of you is Paul or Carol, one is young Sylvie. Have the conversation they never had.'],
+['home','When you were growing up, what did your family do with grief? Talk, joke, cook, pray, go quiet?']],
+power:[
+['talk','Trace it backwards. What is the first decision Sylvie hands over to Jonah?'],
+['talk','Early in the marriage Sylvie hardly does anything, and the depression is only hinted at. Which clue did you catch first?'],
+['talk','Everyone tiptoes around how Sylvie is doing. Who had the best chance to speak up, and what should they have said?'],
+['take','Sylvie is the architect of her own misfortune.'],
+['take','It can still be abuse if the person doing it doesn’t mean to.'],
+['both','Who is Jonah? One side: a kid playing husband with no script. Other side: a man who used how much she depended on him.'],
+['scene','A quiet moment at work, just before Sylvie runs. One of you is Elaine, who has guessed. One is Sylvie, who hasn’t said it out loud.'],
+['home','Have you ever followed someone else’s plan for so long that it felt like your own? What woke you up?']],
+rules:[
+['talk','Sylvie gives Robbie rules: keep it private, keep it open. Which rule protects her, and which one only hides her?'],
+['talk','Robbie says plainly what he wants. What does Sylvie want from him, and does she ever tell him?'],
+['talk','Abie turns down the rules Robbie lived with. Why does his “no” reach her?'],
+['take','Sylvie used Robbie.'],
+['take','Romance never ends in this book. It only gets new rules.'],
+['both','Keeping a relationship private. One side: it’s freedom from other people’s scripts. Other side: it’s hiding with better vocabulary.'],
+['scene','Years later, Robbie and Sylvie run into each other in DC. Robbie asks the one question he never asked.'],
+['home','Name one rule about love you’d keep, and one you were taught that you’d tear up.']],
+roots:[
+['talk','What did Sylvie have with her grandparents in Miami that made her feel free? Which parts of it does Abie bring back?'],
+['talk','Hallie and Rachel get pushed out, then Sylvie comes back into their lives. What did that cost them?'],
+['talk','Elaine is there when Sylvie leaves. Nadia is there when she starts again. What does each friend see that the men miss?'],
+['take','Sylvie takes more from her friends than she gives.'],
+['take','If the book ran another hundred pages, Sylvie would leave Abie too.'],
+['both','Who helped Sylvie find herself again? One side: Robbie, who gave her room. Other side: Abie, who asked for more.'],
+['scene','The first phone call after a long silence. One of you is Hallie or Rachel. One is Sylvie, who has just left Jonah.'],
+['home','Name a person or place that makes you feel rooted. What are you like when you’re there?']],
+story:[
+['talk','We only get Sylvie’s side. Pick any scene and retell it through someone else’s eyes.'],
+['talk','Sylvie tries out her research on Robbie. Where is the line between living your ideas and experimenting on a person?'],
+['talk','When was Sylvie hardest to like? Do you think the book wanted you to like her right then?'],
+['take','Writing a woman who does nothing for a whole chapter is honest, not weak.'],
+['take','If Sylvie had been happy in the very same marriage, nobody would have called it wrong.'],
+['both','Sylvie, in a word. One side: selfish. Other side: surviving.'],
+['scene','Jonah is a guest on a talk show. One of you is Jonah, one is the host. The host has read Sylvie’s version.'],
+['home','How does your own background, whether culture, faith or family, shape the way you judge this marriage?']]
+};
+const CARDS=Object.entries(RAW).flatMap(([s,a])=>a.map(([k,q],i)=>({id:s+i,s,k,q})));
+const COMP={
+ captain:{n:'Captain Lightning',q:'Jump in on anyone’s card. You get 30 seconds, and nobody may interrupt.',how:'Play once, at any time.'},
+ otto:{n:'Otto DeFay',q:'Name a character. The person who just spoke must answer again as them.',how:'Play once, after any answer.'},
+ turtle:{n:'The turtle',q:'Pull into your shell. Put your card back and draw from any pile. No reason needed.',how:'Play once, on your own turn.'}
+};
+const MAIL=[
+ {n:'My side of it',q:'Give Jonah’s version of what you all just agreed on. You have 30 seconds.'},
+ {n:'Are you sure?',q:'Argue against the whole table for 30 seconds, even if you don’t believe a word.'},
+ {n:'Check the book',q:'Find one moment in the book that doesn’t fit what you all just said.'}];
+const CLOSE='Finish the sentence: “In this book, romance ended when…” or tell us why it never did.';
+const P='fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+const ICON={
+ grief:`<g ${P}><path d="M30 12v46M70 12v46M30 14q20-8 40 0M30 30h40M26 58h48M30 58v32M70 58v32M42 30v28M58 30v28"/></g>`,
+ power:`<g ${P}><circle cx="32" cy="36" r="19"/><circle cx="28" cy="32" r="4"/><path d="M46 49l38 36M74 75l9-10M62 64l8-9"/></g>`,
+ rules:`<g ${P}><circle cx="38" cy="58" r="25"/><circle cx="62" cy="58" r="25"/><path d="M38 33l-9-11 9-9 9 9z"/></g>`,
+ roots:`<g ${P}><path d="M50 58V26M50 40q-24 0-26-22 24 0 26 22M50 32q2-20 26-20-2 22-26 20M20 58h60M50 58v32M50 66q-18 2-24 22M50 66q18 2 24 22"/></g>`,
+ story:`<g ${P}><path d="M50 28q-16-12-40-8v56q24-4 40 8 16-12 40-8V20q-24-4-40 8zv56M22 36l16 3M22 50l16 3M62 39l16-3M62 53l16-3"/></g>`,
+ captain:`<path d="M58 6L22 56h22l-8 38 42-54H54z" fill="currentColor"/>`,
+ otto:`<g ${P}><path d="M24 44h52M34 44l4-26h24l4 26"/><circle cx="36" cy="60" r="11"/><circle cx="64" cy="60" r="11"/><path d="M47 60h6M38 84q12 8 24 0"/></g>`,
+ mail:`<g ${P}><rect x="12" y="24" width="76" height="52" rx="5"/><path d="M14 28l36 28 36-28"/></g>`,
+ pen:`<g ${P}><path d="M20 80l6-22 42-42 16 16-42 42zM60 24l16 16"/></g>`
+};
+const TURTLE=`<g stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5" stroke="var(--tl,#5b1512)">
+<path d="M150 72q34-52 66-62 8 40-34 78z" fill="var(--ts,#e8a183)"/><path d="M166 70q22-28 40-44M176 78q16-20 26-36" fill="none" stroke-width="2"/>
+<path d="M66 132q-34 10-44 34 30 8 62-18z" fill="var(--ts,#e8a183)"/>
+<path d="M200 98q12-34 46-26 26 8 22 26-4 20-34 20-22 0-36-8z" fill="var(--ts,#e8a183)"/><path d="M268 96q-12 6-22 4" fill="none"/><circle cx="246" cy="88" r="4.5" fill="var(--tl,#5b1512)" stroke="none"/>
+<path d="M48 118q14-58 84-62 62 0 78 48-10 34-74 38-58 2-88-24z" fill="var(--tb,#953f35)"/>
+<path d="M96 72l34-8 30 10 6 28-32 16-36-10zM96 72L74 86M98 108l-26 14M134 118v22M166 102l32 10M160 74l24-6M130 64v-8" fill="none" stroke="#fce1c6" stroke-width="3"/>
+<path d="M150 136q-2 38 34 52 16-30-4-60z" fill="var(--ts,#e8a183)"/><path d="M162 140q0 22 16 34" fill="none" stroke-width="2"/></g>`;
+const svg=(k,cl='ic')=>k==='turtle'?`<svg class="${cl} tt" viewBox="14 0 262 196" aria-hidden="true">${TURTLE}</svg>`:`<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true">${ICON[k]}</svg>`;
+const star=(st='',f='#953f35',l='#e8a183')=>`<svg class="star" style="${st}" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 3l15 29 35-3-22 28 14 38-35-15-29 19 1-36L2 41l33-7z" fill="${f}"/><path d="M48 19l9 22 23-1-16 17 8 21-20-11-17 12 2-21-17-14 21-3z" fill="none" stroke="${l}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const face=(c,o)=>`<div class="card" style="--c:${o.c};--t:${o.t}"><div class="hd"><b>${o.n}</b>${svg(o.i)}</div><p class="kd">${o.k}</p><p class="q">${c.q}</p><p class="how">${o.how}</p></div>`;
+const front=c=>face(c,{...SUITS[c.s],i:c.s,k:KINDS[c.k].n,how:KINDS[c.k].how});
+const compFace=k=>face(COMP[k],{n:COMP[k].n,c:'#fbd0ab',t:'#5b1512',i:k,k:'Companion',how:COMP[k].how});
+const mailFace=i=>face(MAIL[i],{n:'Email from Jonah',c:'#4a1210',t:'#fce1c6',i:'mail',k:MAIL[i].n,how:'Reader answers. Then put this email at the bottom of its pile.'});
+const back=(s)=>{const o=SUITS[s]||(s==='mail'?{n:'Email',c:'#4a1210',t:'#fce1c6'}:{n:'Companion',c:'#fbd0ab',t:'#5b1512'});
+ return `<div class="card bk" style="--c:${o.c};--t:${o.t}"><i></i>${star('left:6%;top:5%;width:22%;transform:rotate(-14deg)','#fce1c6',o.c)}${star('right:6%;bottom:5%;width:22%;transform:rotate(12deg)','#fce1c6',o.c)}${svg(SUITS[s]?s:s==='mail'?'mail':'turtle')}<b>${o.n}</b></div>`};
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SK=Object.keys(SUITS),KEY='ask-turtle-1';
+let names=['Player 1','Player 2','Player 3'],G=null,H=[],T=60,run=null;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names,G,H}))}catch(e){}};
+const step=f=>{H.push(JSON.stringify(G));if(H.length>30)H.shift();f();draw()};
+const kinds=p=>new Set(p.has).size,card=()=>CARDS.find(c=>c.id===G.cur);
+const stop=()=>{clearInterval(run);run=null;$('tgo').textContent='Start timer'};
+const clock=()=>$('clock').textContent=(T/60|0)+':'+String(T%60).padStart(2,'0');
+const setT=n=>{stop();T=n;clock()};
+function drawNames(){$('names').innerHTML=names.map((n,i)=>`<div><input id="n${i}" aria-label="Player ${i+1} name" maxlength="20" value="${esc(n)}">${names.length>2?`<button type="button" data-rm="${i}" aria-label="Remove player ${i+1}">×</button>`:''}</div>`).join('');$('add').disabled=names.length>7}
+function draw(){
+ $('setup').hidden=!!G;$('play').hidden=!G;if(!G){drawNames();save();return}
+ const me=G.p[G.turn],c=card();
+ $('ppl').innerHTML=G.p.map((p,i)=>`<div class="${i===G.turn&&!G.over?'on':''}"><b>${esc(p.n)}</b><span class="pips" role="img" aria-label="${kinds(p)} of ${G.goal} themes">${SK.map(s=>`<i class="${p.has.includes(s)?'y':''}" style="--p:${SUITS[s].c}" title="${SUITS[s].n}"></i>`).join('')}</span><button data-comp="${i}" ${p.used||G.over||!c||(p.comp==='turtle'&&i!==G.turn)?'disabled':''}>${p.used?'Played: ':'Play '}${COMP[p.comp].n}</button></div>`).join('');
+ $('say').textContent=G.over?'':c?`${me.n} reads this one aloud`:`${me.n}, pick a theme`;
+ $('piles').hidden=!!c||G.over;$('draw').hidden=!c||G.over;$('fin').hidden=!G.over;
+ $('piles').innerHTML=SK.map(s=>`<button data-s="${s}" ${G.pile[s].length?'':'disabled'} aria-label="Draw from ${SUITS[s].n}, ${G.pile[s].length} left">${back(s)}${me.has.includes(s)?'You have this':'You need this'}<small>${G.pile[s].length} left</small></button>`).join('');
+ if(c){const key=G.cur+G.mail;if($('big').dataset.k!==key){$('big').innerHTML=G.mail==null?front(c):mailFace(G.mail);$('big').dataset.k=key}
+  $('note').hidden=!G.note;$('note').textContent=G.note||'';$('agree').hidden=c.k!=='take'||G.mail!=null;
+  $('who').innerHTML=G.p.map((p,i)=>`<button data-w="${i}" class="${i===G.turn?'go':''}">${esc(p.n)}</button>`).join('')}else $('big').dataset.k='';
+ if(G.over){const m=Math.max(...G.p.map(kinds)),w=G.p.filter(p=>kinds(p)===m).map(p=>p.n);
+  $('fin').innerHTML=`<h2>${esc(w.join(' and '))} ${w.length>1?'are':'is'} rooted</h2><p style="font:600 clamp(24px,4vw,36px)/1.2 'League Spartan',Arial,sans-serif;max-width:22em">${CLOSE}</p><p>Go round the table once. ${esc(w[0])} answers last.</p>${SK.some(s=>G.pile[s].length)?'<button id="more" class="go">Keep playing</button>':''}`}
+ $('undo').disabled=!H.length;save()}
+const next=()=>{G.turn=(G.turn+1)%G.p.length;G.cur=null;G.mail=null;G.note=''};
+$('names').oninput=e=>{names[+e.target.id.slice(1)]=e.target.value;save()};
+$('names').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){names.splice(+b.dataset.rm,1);drawNames();save()}};
+$('add').onclick=()=>{names.push('Player '+(names.length+1));drawNames();save();$('n'+(names.length-1)).select()};
+$('form').onsubmit=e=>{e.preventDefault();names=names.map((n,i)=>n.trim()||'Player '+(i+1));
+ const comps=mix(['captain','captain','captain','otto','otto','otto','turtle','turtle','turtle']);H=[];
+ G={p:names.map((n,i)=>({n,has:[],comp:comps[i],used:false})),goal:+$('goal').value,turn:0,cur:null,mail:null,mails:mix([0,1,2]),note:'',over:false,free:false,pile:Object.fromEntries(SK.map(s=>[s,mix(CARDS.filter(c=>c.s===s).map(c=>c.id))]))};draw();$('play').scrollIntoView()};
+$('piles').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){setT(60);step(()=>{G.cur=G.pile[b.dataset.s].shift();G.note=''})}};
+$('who').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;stop();step(()=>{const p=G.p[+b.dataset.w];p.has.push(card().s);next();if((!G.free&&kinds(p)>=G.goal)||SK.every(s=>!G.pile[s].length))G.over=true})};
+$('pass').onclick=()=>{stop();step(()=>{G.pile[card().s].push(G.cur);next()})};
+$('agree').onclick=()=>{setT(30);step(()=>{G.mail=G.mails.shift();G.mails.push(G.mail)})};
+$('ppl').onclick=e=>{const b=e.target.closest('[data-comp]');if(!b||b.disabled)return;const p=G.p[+b.dataset.comp];if(p.comp!=='otto')setT(p.comp==='captain'?30:60);
+ step(()=>{p.used=true;if(p.comp==='turtle'){G.pile[card().s].push(G.cur);G.cur=null;G.mail=null;G.note=''}else G.note=`${p.n} plays ${COMP[p.comp].n}. ${COMP[p.comp].q}`})};
+$('fin').onclick=e=>{if(e.target.id==='more')step(()=>{G.over=false;G.free=true})};
+$('undo').onclick=()=>{stop();G=JSON.parse(H.pop());draw()};
+let sure=0;$('new').onclick=()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('new').textContent='New game'},4000);$('new').textContent='Tap again to end this game';return}clearTimeout(sure);sure=0;$('new').textContent='New game';stop();G=null;H=[];draw()};
+$('tgo').onclick=()=>{if(run)return stop();if(!T)T=60;clock();$('tgo').textContent='Pause';run=setInterval(()=>{T--;clock();if(T<=0){stop();$('clock').textContent='Time'}},1000)};
+$('t60').onclick=()=>setT(60);$('t120').onclick=()=>setT(120);
+$('st').innerHTML=star('width:15%;right:-1%;top:3%;transform:rotate(8deg)')+star('width:8%;right:-3%;top:32%')+star('width:15%;left:1%;bottom:1%;transform:rotate(-12deg)')+star('width:7%;left:-2%;bottom:32%');
+$('tur').innerHTML=svg('turtle');
+$('kinds').innerHTML=Object.values(KINDS).map(k=>`<div><dt>${k.n}</dt><dd>${k.how}</dd></div>`).join('');
+const show=s=>{$('flt').innerHTML=['all',...SK,'extras'].map(k=>`<button data-f="${k}" class="${k===s?'go':''}">${k==='all'?'All':k==='extras'?'Companions and emails':SUITS[k].n}</button>`).join('');
+ $('all').innerHTML=(s==='extras'?'':CARDS.filter(c=>s==='all'||c.s===s).map(front).join(''))+(s==='all'||s==='extras'?Object.keys(COMP).map(compFace).join('')+MAIL.map((_,i)=>mailFace(i)).join(''):'')};
+$('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b)show(b.dataset.f)};show('all');
+const start=d=>{try{d=d&&d.names?d:JSON.parse(localStorage.getItem(KEY))||{}}catch(e){d={}}if(d.names)names=d.names;G=d.G||null;H=d.H||[];draw()};
+window.claude?.hot?.snapshot?.(()=>({names,G,H}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
