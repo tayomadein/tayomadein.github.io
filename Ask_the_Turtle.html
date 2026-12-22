@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ask the turtle</title>
-<meta name="claude:search" content="A book club card game for discussing The End of Romance by Lily Meyer. Players pass one screen around, draw theme cards, debate hot takes, act out scenes and collect themes. Peach, pink, rust and teal cards with hand-drawn stars and a sea turtle. Also: discussion questions, conversation cards, party game.">
+<meta name="claude:search" content="A book club card game for discussing The End of Romance by Lily Meyer. Friends pass one screen around, draw theme cards and debate hot takes, or one person plays solo: vote, answer pushback, self-check and see their reading habits. Peach, pink, rust and teal cards with hand-drawn stars and a sea turtle. Also: discussion questions, reading journal, conversation cards.">
 <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=League+Spartan:wght@600;700&family=Montserrat:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fce1c6,#2c100f);--ink:light-dark(#4a1210,#fce1c6);--pink:light-dark(#c81f56,#ff7da2);--line:light-dark(#953f35,#d98a72);--soft:light-dark(#f8cfab,#43201c);--tl:light-dark(#5b1512,#fce1c6)}
@@ -29,14 +29,15 @@ button{cursor:pointer}button.go{background:#c81f56;border-color:#c81f56;color:#f
 .hero{position:relative;max-width:1000px;padding:clamp(34px,6vw,64px) 12% clamp(20px,3vw,34px);text-align:center;border:4px solid var(--line);border-radius:50%}
 .hero h1{font:400 clamp(34px,7vw,64px)/1.35 'Homemade Apple',cursive;color:var(--pink);margin:0}
 .hero p{font:400 clamp(17px,2.6vw,22px)/1.3 'Patrick Hand',cursive;margin:0 auto;max-width:26em}.hero .tt{width:clamp(120px,22vw,210px);display:block;margin:6px auto 0}
-#setup form{max-width:760px;margin-top:26px}#names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
+#ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:26px;align-items:start}#alone{background:var(--soft);border-radius:18px;padding:22px}#alone p{margin:0 0 14px}#names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 14px}
 #names div{display:flex;gap:6px}#names input{flex:1;width:100%}#names button{padding:0;width:44px;flex:none}
 </style>
 <section class="band" id="setup">
  <div class="hero"><span id="st"></span><p>Birthday Bookclub 2026</p><h1>Ask the turtle</h1><p>A card game for arguing, kindly, about The End of Romance by Lily Meyer</p><span id="tur"></span></div>
- <form id="form"><h2>Who’s playing?</h2><div id="names"></div>
+ <div id="ways"><form id="form"><h2>With friends</h2><div id="names"></div>
  <div class="row"><button type="button" id="add">Add a player</button><label class="row">Length <select id="goal"><option value="3">Short, 3 themes</option><option value="5" selected>Full, 5 themes</option></select></label><button class="go">Deal the cards</button></div>
- <p id="msg" role="status"></p></form>
+ </form>
+ <div id="alone"><h2>On your own</h2><p>Visit all five themes with the companions. Vote on a hot take, let Otto DeFay argue back, sit with a question from the turtle, and check your own thinking as you go. Stop whenever you like and pick it up later.</p><button class="go" id="sgo">Play solo</button></div></div>
 </section>
 <style>
 #play{padding-top:20px}#ppl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:20px}
@@ -65,6 +66,27 @@ button{cursor:pointer}button.go{background:#c81f56;border-color:#c81f56;color:#f
  <div class="row" id="foot"><button id="undo">Undo</button><button id="new">New game</button></div>
 </section>
 <style>
+#trail{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0 auto 26px;padding-top:62px}
+#trail::before{content:"";position:absolute;left:10%;right:10%;top:88px;border-top:4px dashed var(--line)}
+#trail button{position:relative;border:0;padding:0;min-height:0;border-radius:10px;font-size:14px;display:grid;justify-items:center;align-content:start;gap:6px}#trail button:disabled{opacity:1}
+#trail i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:3px dashed var(--line);color:var(--line)}#trail .y i{background:var(--c);color:var(--t);border:3px solid var(--line)}#trail .now i{outline:3px solid var(--pink);outline-offset:3px}
+#trail i .ic{width:32px;height:32px}#trail>svg{position:absolute;top:0;width:72px;margin-left:-36px;transition:left .8s ease-in-out}
+#sbody.two{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}#sbody .card{box-shadow:5px 5px 0 var(--line)}
+.sp{display:flex;align-items:center;gap:12px;margin-bottom:10px}.sp h2{margin:0}.sp svg{width:52px;height:52px;flex:none;color:var(--line)}.sp .tt{width:72px}
+.push{background:var(--soft);border-radius:14px;padding:14px 18px;margin:0 0 12px;font-size:17px}
+textarea{width:100%;min-height:130px;font:16px/1.5 Montserrat,Arial,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical;margin:4px 0 14px;display:block}
+#sbody label{font-weight:600}.votes{display:grid;gap:8px;margin-bottom:14px;max-width:420px}
+.mv{padding:18px 0;border-top:2px solid var(--line)}.mv h3{font:700 22px/1.2 'League Spartan',Arial,sans-serif;margin:0 0 4px}.mv p{margin:0 0 8px;max-width:68ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.scale{display:flex;gap:10px;align-items:center;margin:8px 0}.scale i{width:18px;height:18px;border-radius:50%;background:var(--soft)}.scale .a{border:3px dashed var(--pink)}.scale .b{background:var(--pink)}.scale .a.b{border-color:var(--ink)}
+@media(max-width:640px){#sbody.two{grid-template-columns:minmax(0,1fr)}#sbody.two>.card{max-width:300px;margin:auto}#trail button{font-size:13px;line-height:1.15}}
+.chips{border:0;padding:0;margin:0 0 18px}.chips legend{font-weight:600;padding:0;margin-bottom:8px}.on2,.on2:hover{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.ck{border-top:2px solid var(--line);padding:12px 0}.ck p{margin:0 0 8px;font-weight:600}.ck .nd{font-weight:400;margin:10px 0 0;background:var(--soft);border-radius:12px;padding:10px 14px}
+.scale b{width:7em;flex:none}.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:8px 0;border-top:1px solid var(--line);max-width:640px}.hb .scale{margin:0;gap:5px}.hb .scale .n{background:transparent;border:2px solid var(--line)}.hb .f{background:var(--pink);border-color:var(--pink)}
+</style>
+<section class="band" id="solo" hidden><div id="trail"></div><div id="sbody"></div>
+ <div class="row" style="margin-top:28px"><button id="sback">Back to start</button><button id="snew">Start solo over</button></div>
+ <p style="font-size:14px">Your answers are saved in this browser only.</p></section>
+<style>
 #rules{background:#953f35;color:#fff3e4}#rules ol{padding-left:1.3em;margin:0 0 18px;max-width:66ch}#rules li{margin-bottom:8px}
 .kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:0 auto 20px;padding:0}.kinds dt{font:400 24px/1.1 'Patrick Hand',cursive;color:#ffd9b8}.kinds dd{margin:4px 0 0;font-size:15px}
 #rules p{max-width:66ch;margin-inline:0}#rules .in{max-width:1120px}
@@ -76,7 +98,8 @@ summary{cursor:pointer;font:700 26px/1.2 'League Spartan',Arial,sans-serif;min-h
  <li>Do what the card says. The card goes to whoever earned it.</li>
  <li>If a hot take gets no argument because everyone agrees, open an email from Jonah.</li>
  <li>The first person holding a card from every theme is rooted, and wins. Then everyone answers the closing question.</li></ol>
- <dl class="kinds" id="kinds"></dl>
+ <h2>Playing solo</h2><ol><li>Pick any theme. Captain Lightning reads you a hot take. Vote on instinct, then say how sure you are.</li><li>Otto DeFay argues against your vote. Answer him, then check your own answer.</li><li>The turtle asks something slower. Swap the question if it isn’t the one for today.</li><li>Vote again, and work out what moved you or what held.</li><li>After all five themes, you’ll see your reading habits and pick one to practise. There’s no score, and holding your view is as good as changing it.</li></ol>
+ <h2>The cards</h2><dl class="kinds" id="kinds"></dl>
  <p>The cards give away the ending and touch on grief, depression and abuse. Anyone can pass any card. Hot takes are there to be argued with; they aren’t the answer. Jonah’s emails, the scenes and the companions’ powers are made up for this game.</p></div></section>
 <section class="band"><details id="det"><summary>See all the cards (spoilers)</summary><div class="row" id="flt" style="margin-top:12px"></div><div id="all"></div></details></section>
 <script>
@@ -180,14 +203,39 @@ const compFace=k=>face(COMP[k],{n:COMP[k].n,c:'#fbd0ab',t:'#5b1512',i:k,k:'Compa
 const mailFace=i=>face(MAIL[i],{n:'Email from Jonah',c:'#4a1210',t:'#fce1c6',i:'mail',k:MAIL[i].n,how:'Reader answers. Then put this email at the bottom of its pile.'});
 const back=(s)=>{const o=SUITS[s]||(s==='mail'?{n:'Email',c:'#4a1210',t:'#fce1c6'}:{n:'Companion',c:'#fbd0ab',t:'#5b1512'});
  return `<div class="card bk" style="--c:${o.c};--t:${o.t}"><i></i>${star('left:6%;top:5%;width:22%;transform:rotate(-14deg)','#fce1c6',o.c)}${star('right:6%;bottom:5%;width:22%;transform:rotate(12deg)','#fce1c6',o.c)}${svg(SUITS[s]?s:s==='mail'?'mail':'turtle')}<b>${o.n}</b></div>`};
+// Solo mode: pushback for each hot take. [if you agree, if you disagree]
+const PUSH={
+grief3:['The losses may explain why she held on to Jonah. Do they explain what those years with him did to her? She can carry two wounds, and the second may not be the smaller one.','She was already losing friends, plans and her own voice before the wedding. What if the marriage grew in a space that grief had emptied first?'],
+grief4:['They kept feelings shut away, which may be all they knew how to do. Jonah lived beside her and watched her stop living. Who had the better view?','Jonah was a teenager when this began. Paul and Carol were the adults, and their daughter was grieving in front of them. Who had the duty to act first?'],
+power3:['An architect has a plan and a choice. Sylvie was a grieving girl who ended up depressed and cut off from her friends. How much of that did she design?','She followed Jonah to college and let her friendships go. Later she got the job and walked out. If leaving was her own doing, was none of the rest?'],
+power4:['Then the same test applies to Sylvie. She may not have meant to hurt Robbie either. Would you use the same word for her?','Sylvie lost her friends, her drive and her sense of self in that marriage. If Jonah never meant it, which of those losses gets smaller?'],
+rules3:['Robbie said what he wanted, and he stayed for years. Calling him used may erase his choice. What did he get out of it?','He was open with her. She kept him private, tried her ideas out on him, and chose someone else. Did he ever get to know the whole deal?'],
+rules4:['Sylvie spends years keeping love private, open and small. If that isn’t an ending, what would one look like?','She ends up exclusive with Abie, back inside the thing she swore off. What exactly ended?'],
+roots3:['Hallie let her back in, and Nadia became a close friend. People rarely do that for someone who only takes. What was she giving that she never tells us about?','Look at who does the holding. Elaine helps her get out, and Hallie takes her back. Can you name a time when Sylvie carried one of them?'],
+roots4:['Abie turned down her terms, and she stayed anyway. Isn’t that the old pattern breaking?','Has she dealt with the grief, or only found a better place to put it? What happens on the first day Abie can’t hold it for her?'],
+story3:['The depression is only hinted at, so a reader can spend that chapter angry at her. If the point is that easy to miss, did the writing do its job?','From the outside, depression can look exactly like nothing happening. If she had fought back sooner, would you have believed her?'],
+story4:['She was unhappy, and still nobody said much. Maybe the silence tells you about the people watching, not about the marriage.','Plenty of couples live by the same roles and call it a good life. If only her unhappiness gives it away, what was wrong before she felt it?']};
+const VOTES=['Strongly disagree','Disagree','Agree','Strongly agree'],SURE=['Guessing','Leaning','Fairly sure','Certain'];
+const BASIS=['A scene I remember','A feeling about a character','My own life','Not sure yet'];
+const MOVER=['Evidence from the book','The other side’s argument','My own experience','Nothing moved me'];
+// Habits: [name, what to try next time]
+const HABIT={evidence:['Pointing to specific moments','Mark one scene for every strong opinion I have.'],why:['Saying why a moment matters','Finish each point with “and that matters because…”'],listen:['Answering the other side’s real point','Say the other person’s point back before I reply.'],fair:['Being fair to the opposing view','Name one thing the other side gets right.'],second:['Seeing it through someone else','Ask how another character would tell the same scene.'],self:['Noticing personal bias','Ask what in my own life makes me read it this way.']};
+// Self-checks: [habit, question, nudge for “Not yet”]
+const CHECK={
+reply:[['listen','Did I answer his actual point?','Say his point back in one short sentence. Then answer that sentence.'],['evidence','Did I use something from the book?','Think of one scene. Who was in the room, and what did they do?'],['fair','Did I admit what he gets right?','Try starting with “He’s right that…” and see where it takes you.']],
+talk:[['evidence','Did I name a specific moment?','Swap “she always” or “he never” for one time it happened.'],['why','Did I say why it matters?','Add a sentence that starts “That matters because…”'],['second','Did I consider another way to read that moment?','Picture a friend who disagrees with you. What would they say it shows?']],
+both:[['fair','Would someone who holds this view recognise it?','Read it as if you believed it. Is there a line that sounds like mockery?'],['listen','Did I use its strongest point?','What’s the one argument for this side that you’d find hardest to answer?'],['fair','Did I keep my own view out?','Look for a “but” or an “even though”. That may be you talking.']],
+scene:[['second','Does each voice want something?','Finish this for each person: “I need you to…”'],['evidence','Does it fit what the book shows of them?','Recall how each one talks, or avoids talking, in a real scene.'],['second','Did I learn something about the quieter one?','Give that person one more line, the one they’d normally swallow.']],
+home:[['self','Did I notice how my own life shapes my view of Sylvie?','Is there a person in your life she reminds you of? You don’t have to write it down.']]};
+const SOLOHOW={talk:'Point to a moment in the book.',both:'Make the best case for the side you don’t hold.',scene:'Write both voices, a few lines each.',home:'This one is only for you. Write as much or as little as you like.'};
 
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SK=Object.keys(SUITS),KEY='ask-turtle-1';
-let names=['Player 1','Player 2','Player 3'],G=null,H=[],T=60,run=null;
+let names=['Player 1','Player 2','Player 3'],G=null,H=[],T=60,run=null,S=null,solo=false;
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names,G,H}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names,G,H,S,solo}))}catch(e){}};
 const step=f=>{H.push(JSON.stringify(G));if(H.length>30)H.shift();f();draw()};
 const kinds=p=>new Set(p.has).size,card=()=>CARDS.find(c=>c.id===G.cur);
 const stop=()=>{clearInterval(run);run=null;$('tgo').textContent='Start timer'};
@@ -195,7 +243,7 @@ const clock=()=>$('clock').textContent=(T/60|0)+':'+String(T%60).padStart(2,'0')
 const setT=n=>{stop();T=n;clock()};
 function drawNames(){$('names').innerHTML=names.map((n,i)=>`<div><input id="n${i}" aria-label="Player ${i+1} name" maxlength="20" value="${esc(n)}">${names.length>2?`<button type="button" data-rm="${i}" aria-label="Remove player ${i+1}">×</button>`:''}</div>`).join('');$('add').disabled=names.length>7}
 function draw(){
- $('setup').hidden=!!G;$('play').hidden=!G;if(!G){drawNames();save();return}
+ $('solo').hidden=!solo;$('setup').hidden=solo||!!G;$('play').hidden=solo||!G;if(solo){drawSolo();save();return}$('sgo').textContent=S&&(S.cur||Object.keys(S.done).length)?'Continue solo':'Play solo';if(!G){drawNames();save();return}
  const me=G.p[G.turn],c=card();
  $('ppl').innerHTML=G.p.map((p,i)=>`<div class="${i===G.turn&&!G.over?'on':''}"><b>${esc(p.n)}</b><span class="pips" role="img" aria-label="${kinds(p)} of ${G.goal} themes">${SK.map(s=>`<i class="${p.has.includes(s)?'y':''}" style="--p:${SUITS[s].c}" title="${SUITS[s].n}"></i>`).join('')}</span><button data-comp="${i}" ${p.used||G.over||!c||(p.comp==='turtle'&&i!==G.turn)?'disabled':''}>${p.used?'Played: ':'Play '}${COMP[p.comp].n}</button></div>`).join('');
  $('say').textContent=G.over?'':c?`${me.n} reads this one aloud`:`${me.n}, pick a theme`;
@@ -223,6 +271,70 @@ $('ppl').onclick=e=>{const b=e.target.closest('[data-comp]');if(!b||b.disabled)r
 $('fin').onclick=e=>{if(e.target.id==='more')step(()=>{G.over=false;G.free=true})};
 $('undo').onclick=()=>{stop();G=JSON.parse(H.pop());draw()};
 let sure=0;$('new').onclick=()=>{if(!sure){sure=setTimeout(()=>{sure=0;$('new').textContent='New game'},4000);$('new').textContent='Tap again to end this game';return}clearTimeout(sure);sure=0;$('new').textContent='New game';stop();G=null;H=[];draw()};
+// Solo mode. d.t and d.ck hold text and self-checks, keyed 'reply' or by question id.
+const byId=i=>CARDS.find(c=>c.id===i),fresh=()=>({done:{},cur:null,d:null,step:0,close:'',habit:null});
+const who=(k,h)=>`<div class="sp">${svg(k)}<h2>${h}</h2></div>`,votes=v=>`<div class="votes">${VOTES.map((x,i)=>`<button data-v="${i}" class="${i===v?'on2':''}">${x}</button>`).join('')}</div>`;
+const box=(k,l,v)=>`<label for="s-${k}">${l}</label><textarea id="s-${k}" data-k="${k}">${esc(v||'')}</textarea>`;
+const pick=(k,l,o,v)=>`<fieldset class="chips"><legend>${l}</legend><div class="row">${o.map((x,i)=>`<button data-set="${k}" data-i="${i}" aria-pressed="${i===v}" class="${i===v?'on2':''}">${x}</button>`).join('')}</div></fieldset>`;
+const nav=(on=true,l='Next')=>`<div class="row"><button class="go" data-n ${on?'':'disabled'}>${l}</button><button data-b>Back</button></div>`;
+const checks=(d,key,kind)=>d.open[key]?`<div id="checks" tabindex="-1">${CHECK[kind].map((c,i)=>{const v=d.ck[key]?.[i];return `<div class="ck"><p>${c[1]}</p><div class="row"><button data-ck="${key}" data-i="${i}" data-y="1" aria-pressed="${v===1}" class="${v===1?'on2':''}">Yes</button><button data-ck="${key}" data-i="${i}" data-y="0" aria-pressed="${v===0}" class="${v===0?'on2':''}">Not yet</button></div>${v===0?`<p class="nd">${c[2]} You can go back up and add to your answer, or move on.</p>`:''}</div>`}).join('')}</div>`:`<p><button data-open="${key}">Check my answer</button></p>`;
+const side=v=>v>1;
+const moved=d=>d.v1===d.v2?`Your vote held at “${VOTES[d.v2]}”.`:side(d.v1)!==side(d.v2)?`You switched sides, from “${VOTES[d.v1]}” to “${VOTES[d.v2]}”.`:`You kept your side, but ${[0,3].includes(d.v2)?'more':'less'} strongly: from “${VOTES[d.v1]}” to “${VOTES[d.v2]}”.`;
+const surer=d=>{const x=d.c2-d.c1;return x?`You feel ${x>0?'surer':'less sure'}: from “${SURE[d.c1]}” to “${SURE[d.c2]}”.`:`Your confidence stayed at “${SURE[d.c2]}”.`};
+const ask=d=>{if(d.c2==null)return'What moved you, or what held?';const x=d.c2-d.c1;return d.v1===d.v2?(x>0?'What made your view stronger?':x<0?'Same vote, more doubt. What’s bothering you?':'Nothing shifted. Was the pushback weak, or did you set it aside?'):x>0?'You moved, and you feel surer. What settled it?':'You moved, and you’re still working it out. What would help you decide?'};
+const tally=d=>{const r=[];for(const [key,o] of Object.entries(d.ck)){if(key!=='reply'&&key!==d.q)continue;const kind=key==='reply'?'reply':byId(key).k;for(const i in o)r.push([CHECK[kind][i][0],o[i],key,+i])}return r};
+const gap=d=>{const t=tally(d),ev=t.filter(x=>x[0]==='evidence');
+ if(d.mv===0&&ev.length&&ev.every(x=>!x[1]))return'You say evidence moved you, but you marked “Not yet” on using the book. Which moment was it?';
+ if(d.mv===1&&d.ck.reply?.[0]===0)return'You say the other side’s argument moved you, but you marked “Not yet” on answering Otto’s point. What was his point, in your words?';
+ if(d.mv===3&&(d.v1!==d.v2||d.c1!==d.c2))return`You say nothing moved you, but your ${d.v1!==d.v2?'vote':'confidence'} did. What happened in between?`;return''};
+const dots=(l,a,b,names)=>`<div class="scale" role="img" aria-label="${l}: first ${names[a]}, last ${names[b]}"><b>${l}</b>${names.map((_,i)=>`<i class="${i===a?'a ':''}${i===b?'b':''}"></i>`).join('')}</div>`;
+const habits=()=>{const o=Object.fromEntries(Object.keys(HABIT).map(k=>[k,[0,0]]));SK.forEach(s=>tally(S.done[s]).forEach(([h,y])=>o[h][y?0:1]++));return o};
+const patterns=()=>{const h=habits(),ks=Object.keys(h).filter(k=>h[k][0]+h[k][1]),low=x=>x[0].toLowerCase()+x.slice(1),lc=k=>low(HABIT[k][0]),out=[];
+ const good=ks.filter(k=>h[k][0]>=2&&h[k][0]>=2*h[k][1]),weak=ks.filter(k=>h[k][1]&&h[k][1]>=h[k][0]);
+ if(good.length)out.push('You often marked “Yes” for '+good.map(lc).join('; ')+'.');if(weak.length)out.push('You marked “Not yet” at least half the time for '+weak.map(lc).join('; ')+'.');
+ if(!ks.length)out.push('You skipped the self-checks this time, so there’s no pattern to show yet.');
+ const b=BASIS.map((n,i)=>[n,SK.filter(s=>S.done[s].basis===i).length]).sort((a,b)=>b[1]-a[1]);if(b[0][1]>1&&b[0][1]>b[1][1])out.push(`Your gut votes most often rested on “${low(b[0][0])}” (${b[0][1]} of 5).`);
+ const up=SK.filter(s=>S.done[s].c2>S.done[s].c1),dn=SK.filter(s=>S.done[s].c2<S.done[s].c1),nm=a=>a.map(s=>SUITS[s].n).join(', ');
+ if(up.length)out.push(`You ended up surer about ${nm(up)}.`);if(dn.length)out.push(`You ended up less sure about ${nm(dn)}.`);return out};
+function drawSolo(){
+ const n=SK.filter(s=>S.done[s]).length,d=S.d,at=S.at??0;
+ if(!$('trail').firstChild)$('trail').innerHTML=svg('turtle')+SK.map(s=>`<button data-go="${s}" style="--c:${SUITS[s].c};--t:${SUITS[s].t}"><i>${svg(s)}</i>${SUITS[s].n}</button>`).join('');
+ $('trail').firstChild.style.left=10+at*20+'%';
+ $('trail').querySelectorAll('button').forEach(b=>{const s=b.dataset.go;b.className=(S.done[s]?'y ':'')+(S.cur===s?'now':'');b.disabled=!!S.cur;b.setAttribute('aria-label',SUITS[s].n+(S.done[s]?', done':''))});
+ const B=$('sbody');B.className=S.cur?'two':'';
+ if(S.cur){const t=byId(d.take),q=byId(d.q),g=gap(d);
+  const steps=[
+   ()=>who('captain','Captain Lightning says: quick!')+'<p>Don’t think it through. What’s your gut answer?</p>'+votes(d.v1)+'<button data-quit>Pick another theme</button>',
+   ()=>who('captain','How sure are you?')+`<p>You voted “${VOTES[d.v1]}”.</p>`+pick('c1','My confidence',SURE,d.c1)+pick('basis','My vote rests on',BASIS,d.basis)+nav(d.c1!=null&&d.basis!=null),
+   ()=>who('otto','Otto DeFay isn’t so sure')+`<p>You said “${VOTES[d.v1]}”.</p><p class="push">${PUSH[d.take][side(d.v1)?0:1]}</p>`+box('reply','What do you say to that?',d.t.reply)+checks(d,'reply','reply')+nav(),
+   ()=>who('turtle','The turtle has all day')+`<p>${SOLOHOW[q.k]}</p>`+box(d.q,'Your answer',d.t[d.q])+checks(d,d.q,q.k)+'<div class="row"><button class="go" data-n>Next</button><button data-swap>Different question</button><button data-b>Back</button></div>',
+   ()=>who('captain','Same card. Vote again')+`<p>Your first vote was “${VOTES[d.v1]}”. Where are you now?</p>`+votes(d.v2)+'<button data-b>Back</button>',
+   ()=>who('turtle','What happened there?')+`<p>${moved(d)}</p>`+pick('c2','My confidence now',SURE,d.c2)+pick('mv','What made the difference?',MOVER,d.mv)+(g?`<p class="push">${g}</p>`:'')+box('why',ask(d),d.t.why)+nav(d.c2!=null&&d.mv!=null,'Finish this theme')];
+  B.innerHTML=(S.step===3?front(q):front(t)).replace(/<p class="how">.*?<\/p>/,'')+'<div>'+steps[S.step]()+'</div>'}
+ else if(n===SK.length){const h=habits();
+  B.innerHTML=`<h2>How you read this book</h2><p>There’s no score here. Holding a view after real pushback takes as much thought as changing it.</p>${patterns().map(p=>`<p class="push">${p}</p>`).join('')}
+  <h2 style="margin-top:28px">Your self-checks</h2><p>Solid dots are “Yes”. Open dots are “Not yet”.</p>${Object.keys(HABIT).map(k=>`<div class="hb"><span>${HABIT[k][0]}</span>${h[k][0]+h[k][1]?`<span class="scale" role="img" aria-label="${h[k][0]} yes, ${h[k][1]} not yet">${'<i class="f"></i>'.repeat(h[k][0])}${'<i class="n"></i>'.repeat(h[k][1])}</span>`:'<span>Not checked</span>'}</div>`).join('')}
+  <div style="margin-top:28px">${pick('habit','One habit to try with my next book',Object.values(HABIT).map(x=>x[1]),S.habit)}</div>
+  <h2 style="margin-top:28px">Before and after</h2><p>The dashed ring is where you started and the solid dot is where you ended. Votes run from disagree to agree, and confidence from guessing to certain.</p>`+SK.map(s=>{const d=S.done[s];return `<div class="mv"><h3>${SUITS[s].n}: ${byId(d.take).q}</h3>${dots('Vote',d.v1,d.v2,VOTES)}${dots('Confidence',d.c1,d.c2,SURE)}<p>${moved(d)} ${surer(d)} What made the difference: ${MOVER[d.mv].toLowerCase()}.</p>${d.t.why?`<p><b>In your words:</b> ${esc(d.t.why)}</p>`:''}${d.t.reply?`<p><b>To Otto:</b> ${esc(d.t.reply)}</p>`:''}${d.t[d.q]?`<p><b>${byId(d.q).q}</b>\n${esc(d.t[d.q])}</p>`:''}</div>`}).join('')+`<div class="mv"><h3>One last thing</h3>${box('close','Finish the sentence: “In this book, romance ended when…” or say why it never did.',S.close)}<div class="row"><button class="go" id="scopy">Copy my answers</button><span id="scmsg" role="status"></span></div></div><p>Tap any theme above to visit it again with a new hot take. Finishing it replaces what you wrote there.</p>`}
+ else {const l=S.last&&S.done[S.last];B.innerHTML=`<h2>${n?`${5-n} ${n===4?'theme':'themes'} to go. Where next?`:'Where do you want to start?'}</h2><p>${l?`${SUITS[S.last].n}: ${moved(l)} ${surer(l)}`:'Tap a theme above. Any order works.'}</p>`}
+}
+const sgo=()=>{draw();$('solo').scrollIntoView({block:'start'})};
+const stay=sel=>{const y=scrollY;draw();scrollTo(0,y);$('sbody').querySelector(sel)?.focus({preventScroll:true})};
+$('sgo').onclick=()=>{S=S||fresh();solo=true;sgo()};
+$('sback').onclick=()=>{solo=false;draw()};
+let sure2=0;$('snew').onclick=()=>{if(!sure2){sure2=setTimeout(()=>{sure2=0;$('snew').textContent='Start solo over'},4000);$('snew').textContent='Tap again to erase your answers';return}clearTimeout(sure2);sure2=0;$('snew').textContent='Start solo over';S=fresh();sgo()};
+$('trail').onclick=e=>{const b=e.target.closest('[data-go]');if(!b||b.disabled)return;const s=b.dataset.go,o=S.done[s],pool=k=>mix(CARDS.filter(c=>c.s===s&&(c.k==='take')===k&&(!o||(c.id!==o.take&&c.id!==o.q))).map(c=>c.id));
+ const qs=pool(false);S.cur=s;S.at=SK.indexOf(s);S.step=0;S.d={take:pool(true)[0],q:qs[0],qs,t:{},ck:{},open:{}};sgo()};
+$('sbody').oninput=e=>{const k=e.target.dataset.k;if(!k)return;if(k==='close')S.close=e.target.value;else S.d.t[k]=e.target.value;save()};
+const copyText=()=>'Ask the turtle: my solo answers\n\n'+patterns().join('\n')+(S.habit!=null?`\nNext book, I’ll try: ${Object.values(HABIT)[S.habit][1]}`:'')+'\n\n'+SK.map(s=>{const d=S.done[s];return `${SUITS[s].n}\nHot take: ${byId(d.take).q}\n${moved(d)} ${surer(d)}\nWhat made the difference: ${MOVER[d.mv]}`+(d.t.why?`\nIn my words: ${d.t.why}`:'')+(d.t.reply?`\nTo Otto: ${d.t.reply}`:'')+(d.t[d.q]?`\n${byId(d.q).q}\n${d.t[d.q]}`:'')}).join('\n\n')+(S.close?`\n\nIn this book, romance ended when…\n${S.close}`:'');
+$('sbody').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=S.d,h=b.dataset;
+ if(b.id==='scopy'){const no=()=>$('scmsg').textContent='Copying was blocked. Select the text on this page instead.';try{navigator.clipboard.writeText(copyText()).then(()=>$('scmsg').textContent='Copied',no)}catch(x){no()}return}
+ if(h.set){(h.set==='habit'?S:d)[h.set]=+h.i;return stay(`[data-set="${h.set}"][data-i="${h.i}"]`)}
+ if(h.open){d.open[h.open]=1;return stay('#checks')}
+ if(h.ck){(d.ck[h.ck]??={})[h.i]=+h.y;return stay(`[data-ck][data-i="${h.i}"][data-y="${h.y}"]`)}
+ if(h.v!=null){d[S.step?'v2':'v1']=+h.v;S.step++}
+ else if('n' in h){if(S.step<5)S.step++;else{delete d.qs;delete d.open;S.done[S.cur]=d;S.last=S.cur;S.cur=S.d=null;S.step=0}}
+ else if('b' in h)S.step--;else if('quit' in h)S.cur=S.d=null;else if('swap' in h){d.qs.push(d.qs.shift());d.q=d.qs[0]}else return;sgo()};
 $('tgo').onclick=()=>{if(run)return stop();if(!T)T=60;clock();$('tgo').textContent='Pause';run=setInterval(()=>{T--;clock();if(T<=0){stop();$('clock').textContent='Time'}},1000)};
 $('t60').onclick=()=>setT(60);$('t120').onclick=()=>setT(120);
 $('st').innerHTML=star('width:15%;right:-1%;top:3%;transform:rotate(8deg)')+star('width:8%;right:-3%;top:32%')+star('width:15%;left:1%;bottom:1%;transform:rotate(-12deg)')+star('width:7%;left:-2%;bottom:32%');
@@ -231,8 +343,8 @@ $('kinds').innerHTML=Object.values(KINDS).map(k=>`<div><dt>${k.n}</dt><dd>${k.ho
 const show=s=>{$('flt').innerHTML=['all',...SK,'extras'].map(k=>`<button data-f="${k}" class="${k===s?'go':''}">${k==='all'?'All':k==='extras'?'Companions and emails':SUITS[k].n}</button>`).join('');
  $('all').innerHTML=(s==='extras'?'':CARDS.filter(c=>s==='all'||c.s===s).map(front).join(''))+(s==='all'||s==='extras'?Object.keys(COMP).map(compFace).join('')+MAIL.map((_,i)=>mailFace(i)).join(''):'')};
 $('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b)show(b.dataset.f)};show('all');
-const start=d=>{try{d=d&&d.names?d:JSON.parse(localStorage.getItem(KEY))||{}}catch(e){d={}}if(d.names)names=d.names;G=d.G||null;H=d.H||[];draw()};
-window.claude?.hot?.snapshot?.(()=>({names,G,H}));
+const start=d=>{try{d=d&&d.names?d:JSON.parse(localStorage.getItem(KEY))||{}}catch(e){d={}}if(d.names)names=d.names;G=d.G||null;H=d.H||[];S=d.S||null;solo=!!(d.solo&&S);draw()};
+window.claude?.hot?.snapshot?.(()=>({names,G,H,S,solo}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script></body></html>
