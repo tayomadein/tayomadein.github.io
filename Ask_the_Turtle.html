@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ask the turtle</title>
-<meta name="claude:search" content="A book club card game for discussing The End of Romance by Lily Meyer. Friends pass one screen around, draw theme cards and debate hot takes, or one person plays solo: vote, answer pushback, self-check and see their reading habits. Peach, pink, rust and teal cards with hand-drawn stars and a sea turtle. Also: discussion questions, reading journal, conversation cards.">
+<meta name="ask the turtle" content="A book club card game for discussing The End of Romance by Lily Meyer. Friends pass one screen around, draw theme cards and debate hot takes, or one person plays solo: vote, answer pushback, self-check and see their reading habits. Peach, pink, rust and teal cards with hand-drawn stars and a sea turtle. Also: discussion questions, reading journal, conversation cards.">
 <link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=League+Spartan:wght@600;700&family=Montserrat:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fce1c6,#2c100f);--ink:light-dark(#4a1210,#fce1c6);--pink:light-dark(#c81f56,#ff7da2);--line:light-dark(#953f35,#d98a72);--soft:light-dark(#f8cfab,#43201c);--tl:light-dark(#5b1512,#fce1c6)}
@@ -344,7 +344,6 @@ const show=s=>{$('flt').innerHTML=['all',...SK,'extras'].map(k=>`<button data-f=
  $('all').innerHTML=(s==='extras'?'':CARDS.filter(c=>s==='all'||c.s===s).map(front).join(''))+(s==='all'||s==='extras'?Object.keys(COMP).map(compFace).join('')+MAIL.map((_,i)=>mailFace(i)).join(''):'')};
 $('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b)show(b.dataset.f)};show('all');
 const start=d=>{try{d=d&&d.names?d:JSON.parse(localStorage.getItem(KEY))||{}}catch(e){d={}}if(d.names)names=d.names;G=d.G||null;H=d.H||[];S=d.S||null;solo=!!(d.solo&&S);draw()};
-window.claude?.hot?.snapshot?.(()=>({names,G,H,S,solo}));
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+start();
 }
 </script></body></html>
